@@ -1,0 +1,25 @@
+services:
+  plex-kiosk:
+    image: ghcr.io/autoteqtv/plex-kiosk:v1.0.0
+    restart: unless-stopped
+    environment:
+      TV_IP: "" # REQUIRED: enter your television's LAN IPv4 address
+      KIOSK_MODE: enforce
+      POLL_INTERVAL: '2'
+      LAUNCH_COOLDOWN: '12'
+      MISSES_REQUIRED: '2'
+      HTTP_TIMEOUT: '3'
+    user: "65534:65534"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 64m
+    cpus: 0.1
+    pids_limit: 32
+    logging:
+      driver: json-file
+      options:
+        max-size: 2m
+        max-file: '2'
